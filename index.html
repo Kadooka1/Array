@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Array</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <h1>Exemplo de uso de Array em JavaScript🍉🍋🍊</h1>
+
+    <div id="resultado"></div>
+
+    <div style="text-align: center;">
+        <button onclick="mostrarfurtas()">Mostrar Frutas</button>
+        <button onclick="adicionarfrutas()">Adicionar Frutas</button>
+        <button onclick="remover()">Remover Frutas</button>
+    </div>
+
+    <script>
+        let frutas = []
+
+        function mostrarfurtas() {
+            let resultadodiv = document.getElementById("resultado");    
+
+            if (frutas.length === 0){
+                resultadodiv.innerHTML = `
+                <strong>Array Completo: </strong> <br>
+                <strong>Quantidade de Frutas: </strong> 0 <br>
+                <em>O Array está vazio.</em>
+                `;
+            } else {
+                resultadodiv.innerHTML = `
+                <strong>Array Completo: </strong> ${frutas.join(", ")} <br>
+                <strong>Quantidade de Frutas: </strong> ${frutas.length} <br>
+                `
+            };
+        }
+        function adicionarfrutas() {
+            let novasfrutas = prompt("Digite o nome da Fruta: ")
+
+            if(novasfrutas){
+                frutas.push(novasfrutas);
+                mostrarfurtas();
+
+            }
+        }
+        function remover(){
+            if (frutas.length > 0){
+                frutas.pop();
+            } else {
+                alert("O array está vazio!");
+            }
+            mostrarfurtas();    
+        }
+
+        mostrarfurtas();
+    </script>
+</body>
+</html>
